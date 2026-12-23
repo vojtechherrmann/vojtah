@@ -52,6 +52,13 @@ main { max-width: 640px; margin: 0 auto; padding: 56px 16px 48px; }
 .site a { color: inherit; text-decoration: none; }
 .mail { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .mail:hover { color: var(--brand-red); }
+/* applink.js: the button that opens the app behind a public page */
+#app-link[hidden], #access-anon[hidden], #access-none[hidden] { display: none; }
+.open-app { padding: 9px 16px; border: 1px solid var(--brand-red); border-radius: 8px; background: transparent;
+            color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.open-app:hover { background: var(--brand-red); }
+.open-app:disabled { opacity: .55; cursor: default; }
+.open-app:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .back { margin: 18px 0 0; font-size: 14px; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a:hover { color: var(--ink); }

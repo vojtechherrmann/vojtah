@@ -399,6 +399,8 @@
     (sections || []).forEach(section => {
       const { model, item } = drawCard(section);
       if (!model.id || !model.title) return;
+      // a public card with its own page: the page adds the app link (applink.js), no second card
+      if (document.querySelector('li[data-own-page="' + CSS.escape(model.id) + '"]')) return;
       const slot = document.querySelector('li[data-section="' + CSS.escape(model.id) + '"]');
       if (slot) {   // the real content of a card the static page already shows
         replaced.set(model.id, slot.cloneNode(true));

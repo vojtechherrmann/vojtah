@@ -81,6 +81,17 @@ test("signed-in visitor: name, Change password, the admin-set hint and the priva
     assert.equal(d.getElementById("pw-dialog").open, true);
   });
 
+test("a section whose public card has its own page (SOCCER CALLS) draws no second card",
+  { skip: !JSDOM && "jsdom is not installed" }, async () => {
+    const section = { id: "soccer-calls", title: "SOCCER CALLS", badge: "semi", visibility: "restricted",
+                      app_url: "https://app.example.test/sso" };
+    const { d, errors } = await start({ remembered: true, me: { status: 200, body: {
+      user: { id: "u1", is_admin: false, password_admin_set: false }, csrf: "t", sections: [section] } } });
+    assert.deepEqual(errors, []);
+    assert.equal(d.getElementById("extra-cards").children.length, 0);
+    assert.equal(d.querySelector('li[data-own-page="soccer-calls"] a.card').getAttribute("href"), "soccer-calls/");
+  });
+
 test("an app card waits IN the card for GET /sections/<id>/wake, then opens app_url (no page in between)",
   { skip: !JSDOM && "jsdom is not installed" }, async () => {
     const section = { id: "app1", title: "GROUP/APP", badge: "private", visibility: "restricted", summary: null,

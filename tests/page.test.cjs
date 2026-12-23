@@ -52,10 +52,13 @@ test("the semi-public SOCCER CALLS card, its page, the public contact only, the 
   assert.ok(/<a class="card" href="soccer-calls\/">\s*<span class="pill semi">Semi-public<\/span>\s*<span class="name">SOCCER CALLS<\/span>/.test(html));
   const page = read("soccer-calls", "index.html");
   assert.ok(page.includes('<span class="pill semi">Semi-public</span>') && page.includes('<span class="name">SOCCER CALLS</span>'));
-  assert.ok(!/<script/.test(page) && !page.includes("<style") && !page.includes(" style="));
-  // "let me know" is the address the start page already publishes; no other contact appears
-  const mails = page.match(/mailto:[^"]+/g);
-  assert.deepEqual(mails, ["mailto:herrmann.vojtech@gmail.com"]);
+  // the only script draws the app link for a signed-in visitor (applink.js); the page as served is the one for a visitor who is not signed in
+  assert.deepEqual(page.match(/<script[^>]*>/g), ['<script src="../applink.js" defer>']);
+  assert.ok(page.includes('<p id="app-link" data-section="soccer-calls" hidden></p>'));
+  assert.ok(!page.includes("<style") && !page.includes(" style="));
+  // "ask me" is the address the start page already publishes; no other contact appears
+  const mails = new Set(page.match(/mailto:[^"]+/g));
+  assert.deepEqual([...mails], ["mailto:herrmann.vojtech@gmail.com"]);
   assert.ok(html.includes('href="mailto:herrmann.vojtech@gmail.com"'));
   assert.ok(!/tel:|\+\d{3}\s?\d{3}/.test(page));
   // the providers and the infrastructure behind it are not named on the public page
