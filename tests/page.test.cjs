@@ -71,7 +71,7 @@ test("the semi-public SOCCER CALLS card, its page, the public contact only, the 
   for (const word of ["kalshi", "twilio", "azure", "monorepo", "gsc", "gs_caller", "polymarket"]) {
     assert.ok(!page.toLowerCase().includes(word) && !html.toLowerCase().includes(word), word);
   }
-  // the screenshot of the control page (phone numbers blacked out), a click opens it full size
+  // the screenshot of the control page (made-up phone numbers), a click opens it full size
   assert.ok(/<a class="shot-link" href="call\.png"><img class="shot shot-wide" src="call\.png" alt="[^"]+" width="\d+" height="\d+" loading="lazy"><\/a>/.test(page));
   assert.ok(fs.existsSync(path.join(HOME, "soccer-calls", "call.png")));
   assert.ok(!page.includes("TODO"));
