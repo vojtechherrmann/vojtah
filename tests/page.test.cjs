@@ -47,6 +47,12 @@ test("the public AI FOR LIFE card and its work-in-progress page exist", () => {
   assert.ok(page.includes('class="pill public"') && /Work in progress/.test(page));
 });
 
+test("the public AI FOR MATH TEACHERS card and its work-in-progress page exist", () => {
+  assert.ok(/<a class="card" href="ai-for-math-teachers\/">\s*<span class="pill public">Public<\/span>\s*<span class="name">AI FOR MATH TEACHERS<\/span>/.test(read("index.html")));
+  const page = read("ai-for-math-teachers", "index.html");
+  assert.ok(page.includes('class="pill public"') && page.includes("Work in progress: nothing to see here yet."));
+});
+
 test("the semi-public SOCCER CALLS card, its page, the public contact only, the screenshot", () => {
   const html = read("index.html");
   assert.ok(/<a class="card" href="soccer-calls\/">\s*<span class="pill semi">Semi-public<\/span>\s*<span class="name">SOCCER CALLS<\/span>/.test(html));
