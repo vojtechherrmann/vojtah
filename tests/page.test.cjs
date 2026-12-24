@@ -48,7 +48,9 @@ test("the public AI FOR LIFE card and its work-in-progress page exist", () => {
 });
 
 test("the public AI FOR MATH TEACHERS card and its guide: CSP-safe, images exist, nothing personal", () => {
-  assert.ok(/<a class="card" href="ai-for-math-teachers\/">\s*<span class="pill public">Public<\/span>\s*<span class="name">AI FOR MATH TEACHERS<\/span>/.test(read("index.html")));
+  assert.ok(/<a class="card" href="ai-for-math-teachers\/">\s*<span class="pill public">Public<\/span>\s*<span class="name">AI FOR MATH TEACHERS \[CS\]<\/span>/.test(read("index.html")));
+  assert.ok(read("index.html").indexOf('href="ai-for-math-teachers/"') < read("index.html").indexOf('href="ai-for-life/"'), "the teachers' card comes first");
+  assert.ok(read("ai-for-math-teachers/index.html").includes('<span class="name">AI pro učitele matematiky</span>'));
   const page = read("ai-for-math-teachers", "index.html");
   assert.ok(page.includes('<html lang="cs">') && page.includes('class="pill public"') && !/Work in progress|TODO|SHOT/.test(page));
   assert.deepEqual(page.match(/<script[^>]*>/g), ['<script src="demo.js" defer>', '<script src="tabs.js" defer>', '<script src="copy.js" defer>', '<script src="viewer.js" defer>']);
