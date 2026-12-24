@@ -1,23 +1,184 @@
 <!doctype html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI FOR MATH TEACHERS · vojtah.cz</title>
+  <meta name="description" content="Jak si v Claude zprovoznit pomocníka, který připraví celou hodinu matematiky: motivaci, výklad, interaktivní grafy, pracovní listy i písemky.">
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <main>
+  <main class="wide">
     <h1 class="site"><a href="../">vojtah<span>.cz</span></a></h1>
-    <section class="card static">
+    <section class="card static guide">
       <span class="pill public">Public</span>
       <span class="name">AI FOR MATH TEACHERS</span>
-      <p>A set of AI tools that help teachers prepare lessons, primarily for the high school math curriculum.</p>
-      <p>Work in progress: nothing to see here yet.</p>
+      <p class="lead">Napíšete téma a dostanete promyšlenou hodinu: motivaci, výklad, interaktivní graf k promítnutí, pracovní list i písemku s řešením. Česky, pro střední školu.</p>
+
+      <nav class="tabs" aria-label="Části stránky"><a href="#co-to-umi">Co to umí</a><a href="#ukazka">Ukázka</a><a href="#navod">Jak to zprovoznit</a></nav>
+
+      <div id="co-to-umi" class="panel">
+      <h2>Celé téma, od motivace po bonus</h2>
+      <p>Každá příprava má pevnou kostru. Nejdřív ji dostanete ke schválení, teprve pak vzniká obsah. Vyrobí se celá, nebo jen to, co potřebujete.</p>
+      <ol class="kit">
+        <li><strong>Přehled</strong>plán hodin, cíle, typické chyby</li>
+        <li><strong>Motivace</strong>úlohy k promítnutí na úvod</li>
+        <li><strong>Výklad</strong>jak látku vysvětlit, s časy a otázkami</li>
+        <li><strong>Shrnutí</strong>na vytištění pro studenty</li>
+        <li><strong>Řešené příklady</strong>s každým krokem postupu</li>
+        <li><strong>Domácí úkol</strong>zadání pro studenty</li>
+        <li><strong>Řešení úkolu</strong>s komentářem</li>
+        <li><strong>Bonus</strong>pro ty, kdo chtějí víc</li>
+      </ol>
+
+      <h2>Proč ne jen obyčejný chat</h2>
+      <ul class="list">
+        <li><strong>Příklady přepočítá skript.</strong> Výsledky nejsou odhad od AI, včetně úloh bez řešení.</li>
+        <li><strong>Učí se z vašich oprav.</strong> Co chcete pokaždé, to si po vašem souhlasu zapíše.</li>
+        <li><strong>Jednotný vzhled.</strong> Vzorce, osy a grafy vypadají ve všech materiálech stejně.</li>
+        <li><strong>Hotové k tisku.</strong> Před předáním kontroluje zlomy stránek a počet stran A4.</li>
+      </ul>
+
+      <h2>Kde jsou moje údaje</h2>
+      <p>Vaše nastavení a naučená pravidla jsou v souboru <code>_nastaveni.md</code> ve vaší složce, ne na GitHubu. Aktualizace je nepřepíše. Jména ani známky studentů do chatu nepište.</p>
+
+      <p><a class="btn" href="#ukazka" data-tab>Prohlédnout ukázku</a></p>
+      </div>
+
+      <div id="ukazka" class="panel">
+      <h2>Celé téma: kvadratická funkce</h2>
+      <p>Skutečná příprava na pět hodin. K podobné by vás mělo dovést třeba tohle zadání:</p>
+      <div class="copybox"><code id="lesson">Připrav kvadratickou funkci na 5 hodin. Studenti už umí kvadratickou rovnici a lineární funkci. Vrchol počítáme rovnou vzorcem, bez doplňování na čtverec.</code><button class="btn" type="button" data-copy="lesson">Kopírovat</button></div>
+      <p>Napište jen téma, počet hodin, co už třída umí a co chcete jinak. Motivaci, výklad, grafy i úkol s řešením skill připraví sám.</p>
+
+      <h3 class="part">Motivace: tři skupiny, tři předpisy</h3>
+      <p>Každá třetina třídy dostane jeden předpis a chvíli s ním počítá. Kolik různých parabol nakonec vyjde?</p>
+      <div class="demo">
+        <ul class="forms"><li>y = x² − 4x + 3<span>najděte průsečík s osou y</span></li><li>y = (x − 1)(x − 3)<span>najděte kořeny</span></li><li>y = (x − 2)² − 1<span>najděte vrchol</span></li></ul>
+        <details><summary>Ukázat řešení</summary>
+          <p><b>Jediná.</b> Po roznásobení vyjde všem x² − 4x + 3. Každý zápis jen na první pohled prozradí něco jiného: průsečík [0; 3], kořeny 1 a 3, vrchol [2; −1].</p>
+        </details>
+      </div>
+      <p>Druhá úloha je ze života: jak ohradit ze 40 metrů pletiva co největší zahradu? Otevře se v první hodině a dořeší ve čtvrté, až třída umí spočítat vrchol.</p>
+
+      <h3 class="part">Živé grafy z výkladu</h3>
+      <p>Co dělá s parabolou koeficient <i>a</i>? Posouvejte.</p>
+      <div class="demo" id="graf-a" hidden>
+        <canvas role="img" aria-label="Graf funkce y = ax²"></canvas>
+        <div class="demo-controls"><label for="graf-a-v">a = <b class="pval"></b></label><input id="graf-a-v" type="range" min="-3" max="3" step="0.1" value="1">
+          <button class="pill" type="button" data-v="3">3</button><button class="pill" type="button" data-v="0.5">0,5</button><button class="pill" type="button" data-v="0">0</button><button class="pill" type="button" data-v="-1">−1</button></div>
+        <div class="readout" aria-live="polite"></div>
+      </div>
+      <p>A kam se posune y = (x − <i>m</i>)² + 1, když je <i>m</i> kladné? Nejdřív tipněte.</p>
+      <div class="demo" id="graf-m" hidden>
+        <canvas role="img" aria-label="Graf funkce y = (x − m)² + 1"></canvas>
+        <div class="demo-controls"><label for="graf-m-v">m = <b class="pval"></b></label><input id="graf-m-v" type="range" min="-5" max="5" step="0.5" value="0">
+          <button class="pill" type="button" data-v="-3">−3</button><button class="pill" type="button" data-v="0">0</button><button class="pill" type="button" data-v="3">3</button></div>
+        <div class="readout" aria-live="polite"></div>
+      </div>
+      <p>Oba grafy jsou přímo v souboru s výkladem. Můžete je promítnout a fungují i bez internetu.</p>
+
+      <h3 class="part">Všech osm souborů</h3>
+      <p>Klikněte a prohlédněte si je celé.</p>
+      <ul class="files">
+        <li><a href="ukazka/00-prehled.html"><img src="ukazka/00-prehled.png" alt="" width="640" height="640" loading="lazy"><strong>Přehled</strong>cíle a plán po minutách</a></li>
+        <li><a href="ukazka/01-motivace.html"><img src="ukazka/01-motivace.png" alt="" width="640" height="640" loading="lazy"><strong>Motivace</strong>dvě úlohy na úvod, i s návodem, jak je vést</a></li>
+        <li><a href="ukazka/02-vyklad.html"><img src="ukazka/02-vyklad.png" alt="" width="640" height="640" loading="lazy"><strong>Výklad</strong>pět hodin krok za krokem, dva živé grafy</a></li>
+        <li><a href="ukazka/03-npager.html"><img src="ukazka/03-npager.png" alt="" width="640" height="640" loading="lazy"><strong>Shrnutí</strong>vzorce a postup pro studenty</a></li>
+        <li><a href="ukazka/04-resene-priklady.html"><img src="ukazka/04-resene-priklady.png" alt="" width="640" height="640" loading="lazy"><strong>Řešené příklady</strong>5 příkladů s celým postupem</a></li>
+        <li><a href="ukazka/05-domaci-ukol.html"><img src="ukazka/05-domaci-ukol.png" alt="" width="640" height="640" loading="lazy"><strong>Domácí úkol</strong>7 příkladů k vytištění</a></li>
+        <li><a href="ukazka/06-reseni-du.html"><img src="ukazka/06-reseni-du.png" alt="" width="640" height="640" loading="lazy"><strong>Řešení úkolu</strong>postupy a časté chyby</a></li>
+        <li><a href="ukazka/07-bonus.html"><img src="ukazka/07-bonus.png" alt="" width="640" height="640" loading="lazy"><strong>Bonus</strong>4 úlohy se skrytým řešením</a></li>
+      </ul>
+
+      <h2>Písemky</h2>
+      <p>Umí i písemky. Tahle ukázka je na jiné téma: zadání ve více variantách s místem na řešení. K němu postup, body a stupnice.</p>
+      <div class="samples">
+        <figure>
+          <a class="shot-link" href="pisemka.png"><img class="shot shot-wide" src="pisemka.png" alt="Ukázka písemky: hlavička, tři úlohy s body a místem na řešení" width="1320" height="1754"></a>
+          <figcaption>Písemka, varianta A</figcaption>
+        </figure>
+        <figure>
+          <a class="shot-link" href="reseni.png"><img class="shot shot-wide" src="reseni.png" alt="Ukázka řešení téže písemky s bodováním a stupnicí" width="1340" height="3342"></a>
+          <figcaption>Řešení s bodováním a stupnicí</figcaption>
+        </figure>
+      </div>
+      <p>Stačí napsat:</p>
+      <div class="copybox"><code id="first">Písemka, 1. ročník, absolutní hodnota, 15 minut, váha 1. Bez nerovnic. Zadání na 2 strany A4.</code><button class="btn" type="button" data-copy="first">Kopírovat</button></div>
+      <p>Nejdřív dostanete jednu variantu k náhledu. Bodování, stupnici ani další varianty psát nemusíte.</p>
+
+      <p><a class="btn" href="#navod" data-tab>Jak to zprovoznit</a></p>
+      </div>
+
+      <div id="navod" class="panel">
+      <h2>Co budete potřebovat</h2>
+      <ul class="list">
+        <li>Účet na <a class="mail" href="https://claude.ai">claude.ai</a>.</li>
+        <li>Pokud má Claude ukládat rovnou do složky v počítači: placený tarif a <a class="mail" href="https://claude.com/download">aplikaci Claude pro počítač</a>. Bez ní si hotové soubory stáhnete z chatu.</li>
+      </ul>
+
+      <h2>Pět kroků</h2>
+      <ol class="guide-steps">
+        <li>
+          <h3>Zapněte vytváření souborů</h3>
+          <p>V Claude otevřete <b>Settings → Capabilities</b> a zapněte <b>Create and edit files</b> i volbu <b>Use the internet while making files</b> pod ní. Starší verze má místo toho <b>Code execution and file creation</b>.</p>
+          <a class="shot-link" href="nastaveni.png"><img class="shot shot-wide" src="nastaveni.png" alt="Settings, Capabilities: zapnuté volby Create and edit files a Use the internet while making files" width="1600" height="936" loading="lazy"></a>
+        </li>
+        <li>
+          <h3>Přidejte zdroj z GitHubu</h3>
+          <p>Vlevo nahoře mějte vybraný chat (ikona s bublinami). V levém panelu otevřete <b>Plugins</b> (někde <b>Customize</b>) a vpravo nahoře klikněte na <b>Add → Add marketplace</b>.</p>
+          <a class="shot-link" href="plugin-1-nabidka.png"><img class="shot shot-wide" src="plugin-1-nabidka.png" alt="Stránka Plugins, rozbalená nabídka Add a v ní Add marketplace" width="1600" height="936" loading="lazy"></a>
+          <p>Vyberte <b>Add from a repository</b>.</p>
+          <a class="shot-link" href="plugin-2-repozitar.png"><img class="shot shot-wide" src="plugin-2-repozitar.png" alt="Okno Add marketplace s volbou Add from a repository" width="1600" height="936" loading="lazy"></a>
+          <p>Klikněte do pole <b>URL</b>, vložte tuto adresu a potvrďte ji v nabídce, která se otevře. Potom klikněte na <b>Sync</b>.</p>
+          <div class="copybox"><code id="repo">https://github.com/vojtechherrmann/ai-math-teachers</code><button class="btn" type="button" data-copy="repo">Kopírovat</button></div>
+          <a class="shot-link" href="plugin-3-sync.png"><img class="shot shot-wide" src="plugin-3-sync.png" alt="Vyplněná adresa repozitáře a tlačítko Sync" width="1600" height="936" loading="lazy"></a>
+        </li>
+        <li>
+          <h3>Přidejte plugin</h3>
+          <p>Objeví se <b>Materialy matematika</b>. Klikněte na <b>Add to this computer</b>, někde se tlačítko jmenuje jen <b>Add</b>.</p>
+          <a class="shot-link" href="plugin-4-pridat.png"><img class="shot shot-wide" src="plugin-4-pridat.png" alt="Plugin Materialy matematika a tlačítko Add to this computer" width="1600" height="936" loading="lazy"></a>
+          <p>Claude upozorní, že plugin může spouštět kód. Tento jím sestavuje a kontroluje vaše materiály a celý kód je <a class="mail" href="https://github.com/vojtechherrmann/ai-math-teachers">veřejný na GitHubu</a>. Pokud souhlasíte, klikněte na <b>Continue</b>.</p>
+          <a class="shot-link" href="plugin-5-potvrdit.png"><img class="shot shot-wide" src="plugin-5-potvrdit.png" alt="Upozornění na spouštění kódu a tlačítko Continue" width="1600" height="936" loading="lazy"></a>
+          <p>Hotovo poznáte podle zprávy <b>added and ready to use</b>.</p>
+          <a class="shot-link" href="plugin-6-hotovo.png"><img class="shot shot-wide" src="plugin-6-hotovo.png" alt="Potvrzení, že plugin Materialy matematika je přidaný" width="1600" height="936" loading="lazy"></a>
+        </li>
+        <li>
+          <h3>Zkontrolujte připojení počítače (nepovinné)</h3>
+          <p>Chcete-li ukládat do složky, nechte na počítači otevřenou aplikaci Claude. V chatu klikněte na <b>+ → Devices</b> a zkontrolujte, že je vybraný váš počítač. O přístup ke složce si Claude řekne sám, vy ho jen potvrdíte.</p>
+          <a class="shot-link" href="pocitac.png"><img class="shot shot-wide" src="pocitac.png" alt="Nabídka plus v chatu, položka Devices a vybraný počítač" width="1150" height="480" loading="lazy"></a>
+        </li>
+        <li>
+          <h3>Nechte Claude, ať se vás zeptá</h3>
+          <p>Otevřete nový chat a pošlete tuto zprávu. Claude se zeptá na ročníky, stupnici, oslovení a tisk a odpovědi si uloží.</p>
+          <div class="copybox"><code id="setup">Nastav si skill materialy-matematika pro mě. Zeptej se mě na všechno najednou.</code><button class="btn" type="button" data-copy="setup">Kopírovat</button></div>
+          <a class="shot-link" href="zprava.png"><img class="shot shot-wide" src="zprava.png" alt="Zpráva pro Claude napsaná v poli nového chatu" width="1130" height="262" loading="lazy"></a>
+        </li>
+      </ol>
+
+      <h2>Čtyři návyky, které se vyplatí</h2>
+      <ul class="list">
+        <li><strong>Nový materiál, nový chat.</strong> Opravy pište do původního.</li>
+        <li><strong>Chcete něco pokaždé? Řekněte to.</strong> Třeba „Tohle chci vždycky.“ Claude navrhne pravidlo a po vašem souhlasu si ho uloží.</li>
+        <li><strong>Napište počet stran.</strong> Ubude oprav kvůli tisku.</li>
+        <li><strong>Výsledky projděte.</strong> Claude příklady přepočítává, ale chybu udělat může.</li>
+      </ul>
+
+      <h2>Používáte jinou AI?</h2>
+      <p>Pošlete jí tento pokyn. Musí umět otevřít odkaz a spouštět kód:</p>
+      <div class="copybox"><code id="other">Otevři https://github.com/vojtechherrmann/ai-math-teachers, přečti si README a SKILL.md a postupuj podle nich. Začni otázkami na moje nastavení.</code><button class="btn" type="button" data-copy="other">Kopírovat</button></div>
+
+      <p>Něco nefunguje? <a class="mail" href="mailto:herrmann.vojtech@gmail.com">Napište mi</a>.</p>
+      </div>
     </section>
     <p class="back"><a href="../">← All projects</a></p>
   </main>
+  <script src="demo.js" defer></script>
+  <script src="tabs.js" defer></script>
+  <script src="copy.js" defer></script>
+  <script src="viewer.js" defer></script>
 </body>
 </html>

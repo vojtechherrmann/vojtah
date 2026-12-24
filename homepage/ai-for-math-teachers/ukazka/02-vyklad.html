@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výklad — kvadratická funkce</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="ukazka.css">
+<script src="graf.js" defer></script>
+<script src="02-vyklad.js" defer></script>
+</head>
+<body>
+<nav class="ukazka-nav" aria-label="Soubory tématu"><a href="../#ukazka">← AI FOR MATH TEACHERS</a><a href="00-prehled.html">Přehled</a><a href="01-motivace.html">Motivace</a><a href="02-vyklad.html" aria-current="page">Výklad</a><a href="03-npager.html">Shrnutí</a><a href="04-resene-priklady.html">Řešené příklady</a><a href="05-domaci-ukol.html">Domácí úkol</a><a href="06-reseni-du.html">Řešení úkolu</a><a href="07-bonus.html">Bonus</a></nav>
+<div class="wrap wide">
+<header class="doc">
+  <p class="kicker">Materiály Matematika · výklad</p>
+  <h1>Jak látku vysvětlit</h1>
+  <p class="sub">Struktura všech pěti hodin, vzorce, dvě interaktivní paraboly, typické chyby a slovníček formulací ze sbírek.</p>
+  <div class="meta"><span class="chip a">pro učitele</span><span class="chip">5 vyučovacích hodin</span><span class="chip">s interaktivním grafem</span></div>
+</header>
+
+<div class="box key">
+<span class="lbl">Jádro tématu v jedné větě</span>
+<p class="s1">Kvadratická funkce je rovnice <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ax^2+bx+c=0</annotation></semantics></math></span> v jiném
+oblečení — místo „čemu se rovná nule“ se ptáme <strong>„jak vypadá graf“</strong>,
+a všechno, co studenti znají o diskriminantu a kořenech, se v tom obrázku objeví znovu.</p>
+</div>
+
+<h2>Hodina 1 — Od rovnice k funkci</h2>
+
+<h3>Blesk. opakování rovnice</h3>
+
+<p>Jen připomenutí, nový výklad to není. Pro rovnici <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ax^2+bx+c=0</annotation></semantics></math></span> s <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\neq0</annotation></semantics></math></span>:</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><msub><mi>x</mi><mn>1,2</mn></msub><mo>=</mo><mfrac><mrow><mo lspace="0em" rspace="0em">−</mo><mi>b</mi><mo>±</mo><msqrt><mi>D</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">D = b^2-4ac, \qquad x_{1{,}2} = \frac{-b\pm\sqrt D}{2a}.</annotation></semantics></math></div>
+<p>Rychlý příklad na rozehřátí: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2-5x+6=0</annotation></semantics></math></span> dá <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>25</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=25-24=1</annotation></semantics></math></span>, tedy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x_1=2</annotation></semantics></math></span>,
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x_2=3</annotation></semantics></math></span>. Stačí jeden příklad — cílem je jen oživit vzorec v paměti, ne cvičit ho znovu.</p>
+
+<h3>Předpis kvadratické funkce</h3>
+
+<p>Kvadratická funkce má předpis</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><mi>a</mi><mo separator="true" lspace="0em" rspace="0em">,</mo><mi>b</mi><mo separator="true" lspace="0em" rspace="0em">,</mo><mi>c</mi><mo>∈</mo><mi mathvariant="normal">ℝ</mi><mo separator="true" lspace="0em" rspace="0em">,</mo><mtext> </mtext><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn><mo separator="true" lspace="0em" rspace="0em">,</mo></mrow><annotation encoding="application/x-tex">f(x) = ax^2+bx+c, \qquad a,b,c\in\mathbb R,\ a\neq0,</annotation></semantics></math></div>
+<p>kde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">ax^2</annotation></semantics></math></span> je <strong>kvadratický člen</strong>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">bx</annotation></semantics></math></span> <strong>lineární člen</strong>
+a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> <strong>absolutní člen</strong>. Podmínka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\neq0</annotation></semantics></math></span> není formalita — bez ní
+by z předpisu zbyla nanejvýš lineární funkce, a ta má za graf přímku, ne parabolu.</p>
+
+<div class="box warnb">
+<span class="lbl">Zdůraznit hned na začátku</span>
+<p class="s1">Graf kvadratické funkce se jmenuje <strong>parabola</strong>.
+Nejjednodušší případ je <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></span>: vrchol v počátku <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">;</mo><mn>0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0;0]</annotation></semantics></math></span>, osa souměrnosti je osa
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> (tedy přímka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span>), definiční obor <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">ℝ</mi></mrow><annotation encoding="application/x-tex">D(f)=\mathbb R</annotation></semantics></math></span>, obor hodnot
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⟨</mo><mn>0</mn><mo separator="true">;</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(f)=\langle0;+\infty)</annotation></semantics></math></span>. Všechny ostatní paraboly jsou jen posunuté nebo zdeformované
+varianty tohoto jednoho tvaru.</p>
+</div>
+
+<h3>Vliv koeficientu <em>a</em></h3>
+
+<p>Než se přidají <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, stojí za to izolovat, co dělá samotné <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> —
+porovnejte <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=3x^2</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0,5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=0{,}5x^2</annotation></semantics></math></span> a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=-x^2</annotation></semantics></math></span>:</p>
+
+<div class="tw">
+<table>
+<thead><tr><th>Předpis</th><th class="c">Znaménko <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></th><th>Co se stane s parabolou</th></tr></thead>
+<tbody>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></span></td><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=1&gt;0</annotation></semantics></math></span></td><td>otevřená nahoru, „základní“ šířka</td></tr>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=3x^2</annotation></semantics></math></span></td><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=3&gt;0</annotation></semantics></math></span></td><td>otevřená nahoru, ale <strong>užší</strong> — roste rychleji</td></tr>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0,5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=0{,}5x^2</annotation></semantics></math></span></td><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0,5</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0{,}5&gt;0</annotation></semantics></math></span></td><td>otevřená nahoru, <strong>širší</strong> — roste pomaleji</td></tr>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=-x^2</annotation></semantics></math></span></td><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=-1&lt;0</annotation></semantics></math></span></td><td>zrcadlově otočená — otevřená <strong>dolů</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box okb">
+<span class="lbl">Pravidlo pro <em>a</em></span>
+<p class="s1">Znaménko <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> rozhoduje o <strong>otevření</strong>:
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span> nahoru (vrchol je minimum), <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span> dolů (vrchol je maximum). Velikost
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math></span> rozhoduje o <strong>„štíhlosti“</strong>: čím větší <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math></span>, tím užší a strmější
+parabola; čím blíž nule, tím širší a plošší.</p>
+</div>
+
+<div class="viz noprint" id="g1">
+  <h4>Jak mění koeficient <em>a</em> tvar paraboly <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=ax^2</annotation></semantics></math></span></h4>
+  <canvas></canvas>
+  <div class="ctrl">
+    <label>koeficient <em>a</em> = <span class="pval"></span></label>
+    <input type="range" min="-3" max="3" step="0.05" value="1">
+  </div>
+  <div class="pills">
+    <button class="pill" data-v="1">a = 1</button>
+    <button class="pill" data-v="3">a = 3</button>
+    <button class="pill" data-v="0.5">a = 0,5</button>
+    <button class="pill" data-v="-1">a = −1</button>
+    <button class="pill" data-v="-2">a = −2</button>
+  </div>
+  <div class="readout"></div>
+</div>
+
+<div class="box warnb noprint">
+<span class="lbl">Jak graf použít ve třídě</span>
+<p class="s1">Táhněte posuvník od záporných hodnot přes nulu do kladných.
+V okolí <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math></span> se parabola „narovná“ — při <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math></span> by šlo o funkci <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math></span>, tedy o
+vodorovnou přímku, ne o parabolu. To je přesně důvod, proč předpis vyžaduje <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\neq0</annotation></semantics></math></span>.</p>
+</div>
+
+<hr>
+
+<h2>Hodina 2 — Vrchol a tvar paraboly</h2>
+
+<h3>Tři tvary předpisu</h3>
+
+<p>Stejnou parabolu lze zapsat třemi různými způsoby — a každý z nich prozradí jinou
+informaci hned na první pohled (viz motivační příklad z minulé hodiny):</p>
+
+<div class="tw">
+<table>
+<thead><tr><th>Tvar</th><th>Zápis</th><th>Co z něj hned vidíme</th></tr></thead>
+<tbody>
+<tr><td><strong>obecný</strong></td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=ax^2+bx+c</annotation></semantics></math></span></td><td>průsečík s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">;</mo><mi>c</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0;c]</annotation></semantics></math></span></td></tr>
+<tr><td><strong>vrcholový</strong></td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>v</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>y</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">y=a(x-x_v)^2+y_v</annotation></semantics></math></span></td><td>vrchol: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">[</mo><msub><mi>x</mi><mi>v</mi></msub><mo separator="true">;</mo><msub><mi>y</mi><mi>v</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">V=[x_v;y_v]</annotation></semantics></math></span></td></tr>
+<tr><td><strong>součinový</strong></td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=a(x-x_1)(x-x_2)</annotation></semantics></math></span></td><td>kořeny (průsečíky s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>): <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="s1">Součinový tvar existuje jen tehdy, má-li funkce reálné
+kořeny (<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D\ge0</annotation></semantics></math></span>) — jinak se rozložit nedá. Obecný a vrcholový tvar existují vždy.</p>
+
+<h3>Vrchol přímo vzorcem</h3>
+
+<div class="box key">
+<span class="lbl">Vzorec pro vrchol</span>
+<p>Pro <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x)=ax^2+bx+c</annotation></semantics></math></span> s <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\neq0</annotation></semantics></math></span> platí</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtext> </mtext><msub><mi>x</mi><mi>v</mi></msub><mo separator="true">;</mo><mtext> </mtext><msub><mi>y</mi><mi>v</mi></msub><mtext> </mtext><mo fence="true">]</mo></mrow><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mfrac><mi>b</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><msub><mi>y</mi><mi>v</mi></msub><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mfrac><mi>D</mi><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo separator="true" lspace="0em" rspace="0em">,</mo></mrow><annotation encoding="application/x-tex">V = \left[\,x_v;\,y_v\,\right], \qquad x_v = -\frac{b}{2a}, \qquad y_v = -\frac{D}{4a},</annotation></semantics></math></div>
+<p class="s1">kde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">D=b^2-4ac</annotation></semantics></math></span> je stejný diskriminant, který studenti
+znají z rovnice. Osa souměrnosti paraboly je svislá přímka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">x=x_v</annotation></semantics></math></span>.</p>
+</div>
+
+<div class="box warnb">
+<span class="lbl">Proč rovnou vzorcem</span>
+<p class="s1">Vrchol jde najít i doplněním kvadratického trojčlenu na
+úplnou druhou mocninu — v tomto kurzu ale záměrně jdeme přímo přes vzorec. Je rychlejší,
+míň náchylný na chybu v úpravě závorek a přímo navazuje na diskriminant, který už
+studenti umí. Souřadnici <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">y_v</annotation></semantics></math></span> je možné místo vzorce <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo lspace="0em" rspace="0em">−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>D</mi><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">-\tfrac{D}{4a}</annotation></semantics></math></span> spočítat
+i tak, že se <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">x_v</annotation></semantics></math></span> prostě dosadí zpátky do předpisu — pro leckoho spolehlivější cesta,
+oba výsledky musí vyjít stejně.</p>
+</div>
+
+<p><strong>Příklad:</strong> <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=2x^2-3x+1</annotation></semantics></math></span>. Zde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=2</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">b=-3</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math></span>, tedy</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mfrac><mrow><mo lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><mi>D</mi><mo>=</mo><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><msub><mi>y</mi><mi>v</mi></msub><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mo>⋅</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">x_v = -\frac{-3}{2\cdot2} = \frac{3}{4}, \qquad D = (-3)^2-4\cdot2\cdot1 = 1, \qquad y_v = -\frac{1}{4\cdot2} = -\frac{1}{8}.</annotation></semantics></math></div>
+<p>Vrchol je <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true">[</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo separator="true">;</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">V=\left[\tfrac34;-\tfrac18\right]</annotation></semantics></math></span>. Kontrola dosazením: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mo>=</mo><mn>2</mn><mo>⋅</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>9</mn><mn>16</mn></mfrac></mstyle><mo>−</mo><mn>3</mn><mo>⋅</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo>+</mo><mn>1</mn><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>9</mn><mn>8</mn></mfrac></mstyle><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>9</mn><mn>4</mn></mfrac></mstyle><mo>+</mo><mn>1</mn><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f\!\left(\tfrac34\right) = 2\cdot\tfrac{9}{16}-3\cdot\tfrac34+1 = \tfrac{9}{8}-\tfrac{9}{4}+1 = -\tfrac18</annotation></semantics></math></span> — souhlasí.</p>
+
+<h3>Posuny grafu — vliv <em>b</em> a <em>c</em></h3>
+
+<p>Nejlíp se posuny vidí ve vrcholovém tvaru <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">y=a(x-m)^2+n</annotation></semantics></math></span>, kde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> je vodorovná
+a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> svislá souřadnice vrcholu:</p>
+
+<div class="tw">
+<table>
+<thead><tr><th>Změna v předpisu</th><th>Co se stane s grafem</th></tr></thead>
+<tbody>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> (nebo přímo <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> v obecném tvaru)</td><td>posune parabolu <strong>svisle</strong> — nahoru pro kladné, dolů pro záporné</td></tr>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> ve výrazu <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-m)^2</annotation></semantics></math></span></td><td>posune parabolu <strong>vodorovně</strong> — pozor, opačným směrem, než by se čekalo (viz past níže)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box trap">
+<span class="lbl">Nejčastější past tohoto tématu</span>
+<p class="s1">Ve výrazu <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-m)^2</annotation></semantics></math></span> studenti intuitivně čekají, že kladné
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> posune graf <strong>doleva</strong>. Je to naopak — <strong>doprava</strong>.
+Nejrychlejší obrana: najít, kde je závorka nulová. Pro <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=(x-3)^2</annotation></semantics></math></span> je to při <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math></span>,
+takže vrchol je v bodě <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math></span>, ne <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=-3</annotation></semantics></math></span>. Vždy dosadit konkrétní číslo a ověřit,
+ne spoléhat na intuici.</p>
+</div>
+
+<div class="viz noprint" id="g2">
+  <h4>Jak se posouvá parabola <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=(x-m)^2+1</annotation></semantics></math></span></h4>
+  <canvas></canvas>
+  <div class="ctrl">
+    <label>posun <em>m</em> = <span class="pval"></span></label>
+    <input type="range" min="-4" max="4" step="0.1" value="0">
+  </div>
+  <div class="pills">
+    <button class="pill" data-v="-3">m = −3</button>
+    <button class="pill" data-v="0">m = 0</button>
+    <button class="pill" data-v="3">m = 3</button>
+  </div>
+  <div class="readout"></div>
+</div>
+
+<div class="box tip noprint">
+<span class="lbl">Jak graf použít ve třídě</span>
+<p class="s1">Tvar paraboly se při tažení posuvníku vůbec nemění — jen
+klouže doleva a doprava, a svislá poloha vrcholu zůstává celou dobu na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></span>.
+To je přesně bod, který má hodina předat: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> mění <strong>jenom polohu</strong>,
+ne tvar.</p>
+</div>
+
+<hr>
+
+<h2>Hodina 3 — Kompletní rozbor a vztah k rovnici</h2>
+
+<h3>Definiční obor a obor hodnot</h3>
+
+<p>Definiční obor je vždy celé <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℝ</mi></mrow><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></span> — dosadit lze libovolné <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. Obor hodnot
+už závisí na tom, kterým směrem je parabola otevřená:</p>
+
+<div class="tw">
+<table>
+<thead><tr><th class="c">Znaménko <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></th><th>Obor hodnot <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(f)</annotation></semantics></math></span></th><th>Vrchol je</th></tr></thead>
+<tbody>
+<tr><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span></td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>y</mi><mi>v</mi></msub><mo separator="true">;</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\langle y_v;+\infty)</annotation></semantics></math></span></td><td><strong>minimum</strong></td></tr>
+<tr><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span></td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">−</mo><mi mathvariant="normal">∞</mi><mo separator="true">;</mo><msub><mi>y</mi><mi>v</mi></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">(-\infty;y_v\rangle</annotation></semantics></math></span></td><td><strong>maximum</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Monotonie</h3>
+
+<p>Parabola vždy jednou klesá a jednou roste — hranicí je vrchol <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">x_v</annotation></semantics></math></span>. Rozhoduje
+znovu jen znaménko <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>:</p>
+
+<div class="tw">
+<table>
+<thead><tr><th class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span></th><th class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span></th></tr></thead>
+<tbody>
+<tr><td>klesá na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">−</mo><mi mathvariant="normal">∞</mi><mo separator="true">;</mo><msub><mi>x</mi><mi>v</mi></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">(-\infty;x_v\rangle</annotation></semantics></math></span>, roste na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>x</mi><mi>v</mi></msub><mo separator="true">;</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\langle x_v;+\infty)</annotation></semantics></math></span></td>
+    <td>roste na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">−</mo><mi mathvariant="normal">∞</mi><mo separator="true">;</mo><msub><mi>x</mi><mi>v</mi></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">(-\infty;x_v\rangle</annotation></semantics></math></span>, klesá na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>x</mi><mi>v</mi></msub><mo separator="true">;</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\langle x_v;+\infty)</annotation></semantics></math></span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box trap">
+<span class="lbl">Past</span>
+<p class="s1">Monotonie se čte <strong>podle osy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></strong>, zleva
+doprava — ne podle toho, kde je graf „nahoře“ nebo „dole“ na papíře. U paraboly otevřené
+dolů (<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span>) funkce nejdřív <em>roste</em> k vrcholu, i když vrchol je nejvyšší
+bod celého grafu.</p>
+</div>
+
+<h3>Průsečíky s osami</h3>
+
+<div class="box key">
+<span class="lbl">S osou <em>y</em> — vždy jeden bod</span>
+<p class="s1">Dosazením <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span> do předpisu vyjde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=c</annotation></semantics></math></span>. Průsečík je
+tedy vždy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">;</mo><mi>c</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0;c]</annotation></semantics></math></span> — bez počítání, přímo z předpisu.</p>
+</div>
+
+<div class="box key">
+<span class="lbl">S osou <em>x</em> — přesně to, co už znají z rovnice</span>
+<p class="s1">Průsečíky s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> jsou body, kde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)=0</annotation></semantics></math></span> — tedy
+řešení rovnice <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ax^2+bx+c=0</annotation></semantics></math></span>. Znaménko diskriminantu <strong>přesně</strong> říká,
+kolik takových bodů graf má:</p>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr><th class="c">Diskriminant</th><th class="c">Počet průsečíků s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></th><th>Jak to vypadá</th></tr></thead>
+<tbody>
+<tr><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math></span></td><td class="c"><span class="tag two">dva</span></td><td>parabola osu <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> protíná ve dvou bodech</td></tr>
+<tr><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=0</annotation></semantics></math></span></td><td class="c"><span class="tag one">jeden</span></td><td>vrchol se osy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> právě <strong>dotýká</strong></td></tr>
+<tr><td class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math></span></td><td class="c"><span class="tag none">žádný</span></td><td>celá parabola leží nad osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> (pro <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>) nebo pod ní (pro <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span>)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Příklad na <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math></span>:</strong> <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y=-2x^2+6x-5</annotation></semantics></math></span>. Zde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>36</mn><mo>−</mo><mn>40</mn><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>4</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=36-40=-4&lt;0</annotation></semantics></math></span>,
+takže graf osu <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> vůbec neprotíná — a protože <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>2</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=-2&lt;0</annotation></semantics></math></span>, leží celá parabola
+pod osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. Studenti by tu neměli „násilím“ hledat reálné kořeny — parabola,
+která se osy nedotkne, žádné nemá.</p>
+
+<h3>Čtení vlastností z grafu</h3>
+
+<p>Typický maturitní formát nepočítá — jen se dívá. Z hotového obrázku paraboly se
+mají umět přímo (bez výpočtu) určit: definiční obor a obor hodnot, souřadnice vrcholu,
+osa souměrnosti, intervaly monotonie, minimum nebo maximum, průsečíky s oběma osami
+a znaménko funkce (kde je graf nad osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> a kde pod ní). Cvičné příklady tohoto
+typu jsou v souboru <code>04-resene-priklady</code> a v domácím úkolu.</p>
+
+<hr>
+
+<h2>Hodina 4 — Slovní úlohy</h2>
+
+<p>Plně rozepsaná řešení obou úloh (zahrada i tržba) jsou v souboru
+<code>04-resene-priklady</code>. Tady jen společný postup, který pro oba typy funguje:</p>
+
+<div class="box okb">
+<span class="lbl">Univerzální postup pro optimalizační slovní úlohu</span>
+<ol class="s1">
+<li>Vyjádři jednu neznámou veličinu pomocí druhé (obvykle z podmínky typu „obvod je pevný“).</li>
+<li>Sestav kvadratickou funkci veličiny, kterou chceš maximalizovat nebo minimalizovat.</li>
+<li>Najdi vrchol vzorcem <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true">[</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>b</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mstyle><mo separator="true">;</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>D</mi><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></mstyle><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">V=\left[-\tfrac{b}{2a};-\tfrac{D}{4a}\right]</annotation></semantics></math></span>.</li>
+<li>Podle znaménka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> rozhodni, jde-li o maximum (<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span>) nebo minimum (<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>).</li>
+<li>Zkontroluj, že výsledek dává v kontextu úlohy smysl (kladná délka, rozumná cena…).</li>
+</ol>
+</div>
+
+<p>V hodině se řeší úloha se zahradou navázaná na motivaci z první hodiny (<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn></mrow><annotation encoding="application/x-tex">40</annotation></semantics></math></span> m
+pletiva, hledá se maximální obsah) a úloha s tržbou (cena vstupenky a počet prodaných
+kusů se mění lineárně, hledá se cena s nejvyšší tržbou). Obě mají stejnou kostru —
+jen jinak pojmenované proměnné.</p>
+
+<hr>
+
+<h2>Hodina 5 — Procvičovací hodina</h2>
+
+<p>Nová látka už žádná nepřibývá. Hodinu lze postavit jako mix úloh ze všech čtyř
+předchozích: náčrt grafu z předpisu, čtení vlastností z hotového grafu, sestavení
+předpisu z vrcholu nebo z kořenů a jedna slovní úloha. Materiály pro takové zadání
+jsou připravené v <code>04-resene-priklady</code>, <code>05-domaci-ukol</code>
+a <code>07-bonus</code> — stačí z nich namíchat sadu podle toho, co třídě dělalo
+nejvíc potíží. Hodina se dá zakončit i krátkým desetiminutovým testem ze čtyř až
+pěti úloh tohoto rozsahu.</p>
+
+<hr>
+
+<h2>Typické chyby a co s nimi</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>Chyba</th><th>Proč k ní dochází</th><th>Protiopatření</th></tr></thead>
+<tbody>
+<tr><td>Ztracené znaménko ve <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>b</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x_v=-\tfrac{b}{2a}</annotation></semantics></math></span></td><td>Zvlášť když je <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> samo záporné — vznikne dvojité mínus.</td><td>Vypsat <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> i se znaménky do řádku, teprve pak dosazovat do vzorce.</td></tr>
+<tr><td>Monotonie čtená podle osy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, ne <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></td><td>Intuitivní „roste, protože je to nahoře na obrázku“.</td><td>Trénovat čtení grafu důsledně zleva doprava po ose <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</td></tr>
+<tr><td>Záměna posunu doleva/doprava u <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-m)^2</annotation></semantics></math></span></td><td>Kladné <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> intuitivně vypadá jako posun doleva.</td><td>Vždy dosadit a najít, kde je závorka nulová.</td></tr>
+<tr><td>Záměna <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">y_v</annotation></semantics></math></span></td><td>Rovnají se jen v případě <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span>, jinak jde o dva různé body.</td><td>Na příkladu s <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b\neq0</annotation></semantics></math></span> ukázat oba body vedle sebe v jednom obrázku.</td></tr>
+<tr><td>Hledání reálných kořenů, i když <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math></span></td><td>Zvyk z rovnic, kde se řešení „muselo“ najít.</td><td>Propojit vizuálně: parabola, která se osy <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> nedotkne, žádné reálné kořeny nemá.</td></tr>
+<tr><td>Zapomenutá podmínka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\neq0</annotation></semantics></math></span> při sestavování předpisu</td><td>Ze zadání nebo z bodů vyjde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math></span> a funkce se nenápadně změní na lineární.</td><td>Po sestavení předpisu vždy zkontrolovat, že koeficient u <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span> opravdu není nula.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Slovníček formulací ze sbírek</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>Zadání zní</th><th>Znamená to</th></tr></thead>
+<tbody>
+<tr><td>„Určete souřadnice vrcholu paraboly.“</td><td>Spočítat <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true">[</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>b</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mstyle><mo separator="true">;</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>D</mi><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></mstyle><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">V=\left[-\tfrac{b}{2a};-\tfrac{D}{4a}\right]</annotation></semantics></math></span>.</td></tr>
+<tr><td>„Určete definiční obor a obor hodnot funkce.“</td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">ℝ</mi></mrow><annotation encoding="application/x-tex">D(f)=\mathbb R</annotation></semantics></math></span> vždy; <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(f)</annotation></semantics></math></span> podle znaménka <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> a hodnoty <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">y_v</annotation></semantics></math></span>.</td></tr>
+<tr><td>„Určete intervaly, na kterých funkce roste/klesá.“</td><td>Monotonie vzhledem k <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">x_v</annotation></semantics></math></span> — viz tabulka výše.</td></tr>
+<tr><td>„Určete průsečíky grafu s osami.“</td><td>S osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">;</mo><mi>c</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0;c]</annotation></semantics></math></span>. S osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>: kořeny rovnice <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ax^2+bx+c=0</annotation></semantics></math></span>, pokud existují.</td></tr>
+<tr><td>„Načrtněte graf funkce.“</td><td>Spočítat vrchol, osu souměrnosti a průsečíky s osami, případně doplnit pár dalších bodů.</td></tr>
+<tr><td>„Zapište předpis funkce ve vrcholovém (součinovém) tvaru.“</td><td>Převést z obecného tvaru pomocí vzorce pro vrchol (resp. pro kořeny).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Poznámky k jednotlivým hodinám</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th class="c">Hodina</th><th>Na co dát pozor při vedení</th></tr></thead>
+<tbody>
+<tr><td class="c"><strong>1.</strong></td><td>Opakování rovnice držet opravdu krátké — je to jen odrazový můstek. Těžiště hodiny je věta „graf kvadratické funkce je parabola“ a vliv <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> na její tvar.</td></tr>
+<tr><td class="c"><strong>2.</strong></td><td>Past s posunem <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-m)^2</annotation></semantics></math></span> se vyplatí předvést na tabuli dvakrát — jednou algebraicky (dosazením nuly), podruhé na interaktivním grafu. Kdo to uvidí jen jednou, zapomene.</td></tr>
+<tr><td class="c"><strong>3.</strong></td><td>Nejdelší hodina tématu. Čtení z grafu nechat studenty dělat samostatně na několika obrázcích — je to dovednost, která se cvičí opakováním, ne vysvětlením.</td></tr>
+<tr><td class="c"><strong>4.</strong></td><td>Nezapomenout na krok 5 univerzálního postupu (kontrola smysluplnosti výsledku) — u zahrady i tržby vyjde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math></span>, takže obě úlohy hledají maximum, a to se snadno plete studentům, kteří si nejsou jistí, kdy je to minimum a kdy maximum.</td></tr>
+<tr><td class="c"><strong>5.</strong></td><td>Nechat víc prostoru studentům samostatně počítat než vykládat — cílem je zpětná vazba, ne nová informace.</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer class="doc">Materiály Matematika · Kvadratická funkce · vytvořeno s Claude · září 2026</footer>
+</div>
+</body>
+</html>

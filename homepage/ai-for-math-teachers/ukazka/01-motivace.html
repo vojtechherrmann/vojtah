@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motivace — kvadratická funkce</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="ukazka.css">
+</head>
+<body>
+<nav class="ukazka-nav" aria-label="Soubory tématu"><a href="../#ukazka">← AI FOR MATH TEACHERS</a><a href="00-prehled.html">Přehled</a><a href="01-motivace.html" aria-current="page">Motivace</a><a href="02-vyklad.html">Výklad</a><a href="03-npager.html">Shrnutí</a><a href="04-resene-priklady.html">Řešené příklady</a><a href="05-domaci-ukol.html">Domácí úkol</a><a href="06-reseni-du.html">Řešení úkolu</a><a href="07-bonus.html">Bonus</a></nav>
+<div class="wrap">
+<header class="doc">
+  <p class="kicker">Materiály Matematika · motivace</p>
+  <h1>Úvod do tématu</h1>
+  <p class="sub">Algebraický šok se třemi tvary jedné paraboly a úloha se zahradou, kterou zatím jen otevřeme.</p>
+  <div class="meta"><span class="chip a">k promítání a diskusi</span><span class="chip">1. hodina · 10 min</span><span class="chip">zahrada se dořeší ve 4. hodině</span></div>
+</header>
+
+<p class="noprint s3">První část je určená k promítnutí a
+společné diskusi — nechte třídu nejdřív hádat, teprve pak odkrývejte, že jde o totéž.
+Druhá část zůstane úmyslně nedořešená; vrátíte se k ní ve čtvrté hodině.</p>
+
+<h2>1 · Tři tvary jedné paraboly</h2>
+
+<div class="box warnb noprint">
+<span class="lbl">Jak to vést</span>
+<ol class="s1">
+<li>Napište na tabuli tři předpisy z rámečku níže <strong>vedle sebe</strong>, bez
+komentáře, že spolu nějak souvisí.</li>
+<li>Rozdělte třídu na tři skupiny. Každá dostane jeden předpis a jednoduchý úkol:
+skupina 1 najde <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> (dosazením <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span>), skupina 2 roznásobí závorky a najde kořeny,
+skupina 3 přečte vrchol přímo z předpisu.</li>
+<li>Výsledky napište vedle sebe na tabuli — a teprve pak roznásobte všechny tři předpisy.
+Vyjde stejný trojčlen.</li>
+</ol>
+</div>
+
+<div class="box key">
+<span class="lbl">Tři předpisy — na první pohled tři různé funkce</span>
+<div class="tw s1">
+<table>
+<thead><tr><th>Tvar</th><th>Předpis</th><th>Co z něj hned vyčteme</th></tr></thead>
+<tbody>
+<tr><td>obecný</td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y = x^2 - 4x + 3</annotation></semantics></math></span></td><td>průsečík s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">;</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0;3]</annotation></semantics></math></span></td></tr>
+<tr><td>součinový</td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = (x-1)(x-3)</annotation></semantics></math></span></td><td>průsečíky s osou <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">;</mo><mn>0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1;0]</annotation></semantics></math></span>, <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">;</mo><mn>0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[3;0]</annotation></semantics></math></span></td></tr>
+<tr><td>vrcholový</td><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = (x-2)^2 - 1</annotation></semantics></math></span></td><td>vrchol: <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">V = [2;-1]</annotation></semantics></math></span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="box okb">
+<span class="lbl">Odhalení</span>
+<p>Roznásobte všechny tři výrazy a uvidíte, že vyjde <strong>tentýž</strong> trojčlen
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^2-4x+3</annotation></semantics></math></span>:</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo separator="true" lspace="0em" rspace="0em">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3.</mn></mrow><annotation encoding="application/x-tex">(x-1)(x-3) = x^2-4x+3, \qquad (x-2)^2-1 = x^2-4x+4-1 = x^2-4x+3.</annotation></semantics></math></div>
+<p class="s1">Není to náhoda a nejsou to tři funkce — je to <strong>jedna
+a tatáž parabola</strong>, jen popsaná třemi různými způsoby. Každý z nich prozradí
+jinou informaci hned na první pohled: obecný tvar <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, součinový kořeny, vrcholový
+vrchol. Tomu, jak se mezi nimi přepíná a proč se to hodí, se budeme věnovat v druhé
+hodině.</p>
+</div>
+
+<div class="box tip noprint">
+<span class="lbl">Proč to zabírá</span>
+<p class="s1">Trik funguje, protože každá skupina počítá něco jiného
+a nikdo předem neví, že se výsledky sejdou v jednom obrázku. Až se to odhalí, stojí
+za to nechat všechny tři fakta — <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">c=3</annotation></semantics></math></span>, kořeny <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> a <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span>, vrchol <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[2;-1]</annotation></semantics></math></span> —
+napsat do jednoho náčrtu grafu. Tři samostatné výpočty se tak spojí v jeden obrázek,
+což je přesně to, co bude umět celá třída na konci tématu.</p>
+</div>
+
+<hr>
+
+<h2>2 · Kolik pletiva, jak velká zahrada?</h2>
+
+<div class="box key">
+<span class="lbl">Zadání</span>
+<p class="s1">Máme <strong>40 metrů pletiva</strong> a chceme jím oplotit
+obdélníkovou zahradu. Jak zvolit rozměry, aby byl obsah zahrady <strong>co největší</strong>?</p>
+</div>
+
+<p>Označme jednu stranu zahrady <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> metrů. Obvod je <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn></mrow><annotation encoding="application/x-tex">40</annotation></semantics></math></span> m, takže dvě strany
+dohromady měří <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">20</annotation></semantics></math></span> m a druhá strana je <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">20-x</annotation></semantics></math></span>. Obsah zahrady je pak funkcí
+jediné proměnné <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>:</p>
+
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>20</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">S(x) = x\,(20-x) = -x^2 + 20x.</annotation></semantics></math></div>
+
+<p>Je to kvadratická funkce — a její graf je parabola. Zkusme si vzít pár hodnot
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> a spočítat, jak velký obsah dají:</p>
+
+<div class="tw">
+<table>
+<thead><tr><th class="c"><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> (m)</th><th class="c">5</th><th class="c">8</th><th class="c">10</th><th class="c">12</th><th class="c">15</th></tr></thead>
+<tbody>
+<tr><td><span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(x)</annotation></semantics></math></span> (m²)</td><td class="c">75</td><td class="c">96</td><td class="c"><strong>100</strong></td><td class="c">96</td><td class="c">75</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box warnb">
+<span class="lbl">Co si všimnout</span>
+<p class="s1">Hodnoty rostou, dosáhnou vrcholu a zase klesají — a to
+symetricky kolem <span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">x=10</annotation></semantics></math></span>. To není náhoda: je to <strong>vrchol paraboly</strong>
+<span class="mm"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">S(x) = -x^2+20x</annotation></semantics></math></span>. Zatím ho hledáme zkoušením čísel. Až budeme umět spočítat
+souřadnice vrcholu přímo vzorcem, vrátíme se k téhle úloze ve čtvrté hodině a
+dokážeme, že žádná jiná zahrada z těch čtyřiceti metrů pletiva nebude větší.</p>
+</div>
+
+<footer class="doc">Materiály Matematika · Kvadratická funkce · vytvořeno s Claude · září 2026</footer>
+</div>
+</body>
+</html>

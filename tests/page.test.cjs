@@ -47,10 +47,47 @@ test("the public AI FOR LIFE card and its work-in-progress page exist", () => {
   assert.ok(page.includes('class="pill public"') && /Work in progress/.test(page));
 });
 
-test("the public AI FOR MATH TEACHERS card and its work-in-progress page exist", () => {
+test("the public AI FOR MATH TEACHERS card and its guide: CSP-safe, images exist, nothing personal", () => {
   assert.ok(/<a class="card" href="ai-for-math-teachers\/">\s*<span class="pill public">Public<\/span>\s*<span class="name">AI FOR MATH TEACHERS<\/span>/.test(read("index.html")));
   const page = read("ai-for-math-teachers", "index.html");
-  assert.ok(page.includes('class="pill public"') && page.includes("Work in progress: nothing to see here yet."));
+  assert.ok(page.includes('<html lang="cs">') && page.includes('class="pill public"') && !/Work in progress|TODO|SHOT/.test(page));
+  assert.deepEqual(page.match(/<script[^>]*>/g), ['<script src="demo.js" defer>', '<script src="tabs.js" defer>', '<script src="copy.js" defer>', '<script src="viewer.js" defer>']);
+  // every tab has its part of the page; all are visible without the script
+  const tabs = [.../<nav class="tabs"[^>]*>(.*?)<\/nav>/.exec(page)[1].matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(tabs, ["co-to-umi", "ukazka", "navod"]);
+  for (const id of tabs) assert.ok(page.includes(`<div id="${id}" class="panel">`), id);
+  assert.ok(!page.includes("<style") && !page.includes(" style=") && !page.includes(" onclick="));
+  const csp = /Content-Security-Policy" content="([^"]+)"/.exec(page)[1];
+  assert.ok(csp.includes("default-src 'none'") && !csp.includes("unsafe-inline"));
+  // every image exists and its size attributes match the file (PNG header)
+  const shots = [...page.matchAll(/<img [^>]*src="([^"]+)"[^>]*width="(\d+)" height="(\d+)"/g)];
+  assert.equal(shots.length, page.split("<img ").length - 1);
+  for (const [, src, w, h] of shots) {
+    const png = fs.readFileSync(path.join(HOME, "ai-for-math-teachers", src));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [Number(w), Number(h)], src);
+  }
+  assert.ok(fs.existsSync(path.join(HOME, "ai-for-math-teachers", "reseni.png")));
+  // every copy button has its text, the repository is the public one
+  for (const [, id] of page.matchAll(/data-copy="([^"]+)"/g)) assert.ok(page.includes(`<code id="${id}">`), id);
+  assert.deepEqual([...new Set(page.match(/github\.com\/[\w-]+\/[\w-]+/g))], ["github.com/vojtechherrmann/ai-math-teachers"]);
+  // no teacher's name, device or local path
+  assert.ok(!/OneDrive|C:\\|ntb-|Iva\b/.test(page));
+});
+
+test("the sample topic: the guide links all eight files, each is CSP-safe and complete, nothing personal", () => {
+  const dir = path.join(HOME, "ai-for-math-teachers", "ukazka");
+  const files = fs.readdirSync(dir).filter(f => f.endsWith(".html")).sort();
+  const linked = [...read("ai-for-math-teachers", "index.html").matchAll(/href="ukazka\/([^"]+)"/g)].map(m => m[1]);
+  assert.equal(files.length, 8);
+  assert.deepEqual(linked, files);
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(dir, file), "utf8");
+    const csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
+    assert.ok(csp.includes("default-src 'none'") && !csp.includes("unsafe-inline"), file);
+    assert.ok(!/<script(?![^>]*\bsrc=)|<style| style="| on[a-z]+="/.test(html), file);
+    for (const [, src] of html.matchAll(/(?:src|href)="([^"#:]+)[^":]*"/g)) assert.ok(fs.existsSync(path.join(dir, src)), `${file}: ${src}`);
+    assert.ok(!/OneDrive|C:\\|ntb-|Iva\b|Herrmann/.test(html), file);
+  }
 });
 
 test("the semi-public SOCCER CALLS card, its page, the public contact only, the screenshot", () => {
@@ -135,6 +172,7 @@ test("change password: the dialog styles live in style.css (no inline style, CSP
 test("every page has the VH favicon (one file), and the file is an SVG", () => {
   for (const [file, href] of [["index.html", "favicon.svg"], ["cimrmani/index.html", "../favicon.svg"],
                               ["euforie/index.html", "../favicon.svg"], ["ai-for-life/index.html", "../favicon.svg"],
+                              ["ai-for-math-teachers/index.html", "../favicon.svg"],
                               ["project/index.html", "../favicon.svg"], ["soccer-calls/index.html", "../favicon.svg"],
                               ["app2pdf/index.html", "../favicon.svg"]]) {
     assert.ok(read(...file.split("/")).includes(`<link rel="icon" type="image/svg+xml" href="${href}">`), file);
