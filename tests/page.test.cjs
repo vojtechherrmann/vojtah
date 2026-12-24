@@ -70,8 +70,11 @@ test("the public AI FOR MATH TEACHERS card and its guide: CSP-safe, images exist
   // every copy button has its text, the repository is the public one
   for (const [, id] of page.matchAll(/data-copy="([^"]+)"/g)) assert.ok(page.includes(`<code id="${id}">`), id);
   assert.deepEqual([...new Set(page.match(/github\.com\/[\w-]+\/[\w-]+/g))], ["github.com/vojtechherrmann/ai-math-teachers"]);
-  // no teacher's name, device or local path
-  assert.ok(!/OneDrive|C:\\|ntb-|Iva\b/.test(page));
+  // the authors are named once, above the tabs, and not on the start page; no device or local path
+  assert.ok(page.indexOf('<p class="author">Autoři: Iva a Vojta Herrmannovi</p>') < page.indexOf('<nav class="tabs"'));
+  assert.equal(page.split("Herrmannovi").length, 2);
+  assert.ok(!read("index.html").includes("Herrmannovi"));
+  assert.ok(!/OneDrive|C:\\|ntb-/.test(page));
 });
 
 test("the sample topic: the guide links all eight files, each is CSP-safe and complete, nothing personal", () => {
