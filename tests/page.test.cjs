@@ -42,7 +42,7 @@ test("login.js: credentials only for the API call, never innerHTML", () => {
 
 test("the public AI FOR LIFE card and its work-in-progress page exist", () => {
   const html = read("index.html");
-  assert.ok(/<a class="card" href="ai-for-life\/">\s*<span class="pill public">Public<\/span>\s*<span class="name">AI FOR LIFE<\/span>/.test(html));
+  assert.ok(/<a class="card" href="ai-for-life\/">\s*<span class="pills"><span class="pill wip">WIP<\/span><span class="pill public">Public<\/span><\/span>\s*<span class="name">AI FOR LIFE<\/span>/.test(html));
   const page = read("ai-for-life", "index.html");
   assert.ok(page.includes('class="pill public"') && /Work in progress/.test(page));
 });

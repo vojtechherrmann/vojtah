@@ -44,6 +44,11 @@ main { max-width: 640px; margin: 0 auto; padding: 56px 16px 48px; }
 .pill.semi { --tone: #e3a33c; }
 .pill.private { --tone: #f08a84; }
 .pill.request { --tone: #e879b9; }
+.pill.wip { --tone: #8cc0ff; }
+/* two labels on one card: side by side, where a single one would be */
+.pills { display: flex; gap: 6px; margin: 0 0 12px; }
+.card .pills .pill { position: static; margin: 0; }
+@media (min-width: 441px) { .card .pills { position: absolute; top: 20px; right: 20px; margin: 0; } }
 .card.static:hover { border-color: var(--ring); transform: none; }
 /* A detail page's bullet list and its screenshot (soccer-calls/). */
 .card .list { margin: 6px 0 0; padding-left: 1.3em; color: var(--ink-2); }
