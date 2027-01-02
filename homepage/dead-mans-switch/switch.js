@@ -1,5 +1,5 @@
 // The explainer of a dead man's switch: a calendar from today, two diagrams, English / Czech.
-// It only draws: nothing is sent or loaded; the language stays in localStorage.
+// It only draws: nothing is sent or loaded. English first, in a Czech browser too; a language picked by the button stays in localStorage.
 "use strict";
 {
 const $=i=>document.getElementById(i),now=new Date();
@@ -29,7 +29,7 @@ const P={h:[4,8],o:[298,8],z:[4,112],k:[151,614],b:[298,112],f:[212,196],y:[4,29
 const E={hz:['M63 60V108',69,90],uk:['M210 558V610',216,589],ob:['M357 60V108',363,90],zy:['M45 164V292',51,236],zd:['M105 164L176 292',122,182],bf:['M330 164L302 192',301,181,'end'],fd:['M250 248L226 292'],bq:['M375 164V292',381,236],yd:['M122 322H147'],qd:['M298 322H273'],dm:['M210 348V402',216,380],yu:['M63 348V502',69,436],qu:['M357 348V502',351,436,'end'],mu:['M210 458V502',216,485]};
 const F=[['','hz zy zd dm yu mu uk'],['y','hz zd dm ob bq qu mu uk'],['z','ob bf bq fd qd dm qu mu uk'],['zd','hz zy ob bf yd fd dm yu mu uk'],['hz','ob bf bq fd qd dm qu mu uk'],['obqf','hz zy zd dm yu mu uk'],['','']],G=[{y:'l'},{f:'c',d:'c',m:'l',z:'s',on:'fd dm'},{},{z:'c',d:'c',m:'c',on:'zd dm'},{h:'c',z:'c',d:'c',m:'c',on:'hz zd dm'},{d:'c',m:'l',z:'s',on:'dm'},{b:'c',f:'c',q:'c',d:'c',m:'c',u:'c',on:'bf fd bq qd dm qu mu'},{z:'c',y:'c',d:'c',m:'c',u:'c',on:'zy zd yd dm yu mu'},{h:'c',z:'c',y:'c',d:'c',m:'c',u:'c',on:'hz zy zd yd dm yu mu'},{z:'c',y:'c',d:'c',m:'c',u:'c',on:'yd dm yu mu zy'},{d:'c',m:'c',u:'c',on:'zd dm mu'}],SAFE=6;
 const START=[0,4,7,14,21]; // the first day of each part of the calendar; the first two share a week
-let lang=/^cs/.test(navigator.language)?'cs':'en',day=0,s1=0,s2=0;try{lang=localStorage.lang||lang}catch{}
+let lang='en',day=0,s1=0,s2=0;try{lang=localStorage.lang||lang}catch{}
 const L=()=>T[lang],at=n=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);
 const dt=d=>lang=='cs'?`${d.getDate()}. ${d.getMonth()+1}.`:d.toLocaleDateString('en',{month:'short',day:'numeric'});
 const mark=(id,c)=>[...$(id).querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i==c));

@@ -58,6 +58,8 @@ test("21 days starting today; a click tells what happens that day", () => {
 
 test("every scenario draws its diagram, in both languages", () => {
   const d = open("cs-CZ");
+  assert.equal(d.documentElement.lang, "en"); // English first, whatever the browser speaks
+  d.getElementById("lang").click();
   assert.equal(d.documentElement.lang, "cs");
   const terms = [...d.querySelectorAll("#parts h3")].map(e => e.textContent); // explained before the diagrams use them
   for (const t of ["Hlavní účty", "Pomocný účet", "YubiKey", "PIN", "Heslo", "Jednorázový kód", "Přihlášení"]) assert.ok(terms.includes(t), t);
