@@ -36,17 +36,22 @@ test("nothing private: no address, phone number, link or account id", () => {
   assert.doesNotMatch(all, /[\w.]+@[\w.]+|\+?\d{3}[ -]?\d{3}[ -]?\d{3}|https?:/);
 });
 
-test("28 days starting today; a click tells what happens that day", () => {
+test("21 days starting today; a click tells what happens that day", () => {
   const d = open();
   const days = [...d.querySelectorAll("#cal button")];
-  assert.equal(days.length, 28);
+  assert.equal(days.length, 21);
   assert.match(days[0].textContent, /Today/);
-  days[14].click();
+  assert.deepEqual([...d.querySelectorAll("#cal .g")].map(g => g.children.length), [4, 3, 7, 7]);
+  days[3].click();
+  assert.match(d.getElementById("day").textContent, /1 day left/);
+  days[4].click();
+  assert.match(d.getElementById("day").textContent, /Vojta is reminded/);
+  days[7].click();
   assert.match(d.getElementById("day").textContent, /Algotrading stops/);
-  assert.match(days[21].textContent, /API keys revoked/);
-  days[21].click();
+  assert.match(days[14].textContent, /API keys revoked/);
+  days[14].click();
   assert.match(d.getElementById("day").textContent, /API keys are revoked/);
-  days[22].click();
+  days[15].click();
   assert.doesNotMatch(d.getElementById("day").textContent, /revoked/);
   assert.equal(d.querySelectorAll("#play, #alive").length, 0);
 });
@@ -78,7 +83,7 @@ test("every scenario draws its diagram, in both languages", () => {
   safe.querySelectorAll("button")[1].click(); // the file with its own password: the helper account, never the main ones
   assert.match(d.getElementById("m2").textContent, /Pomocný účetmá útočník/);
   assert.match(d.getElementById("m2").textContent, /Hlavní účtyv bezpečí/);
-  assert.match(d.getElementById("m2").textContent, /Zprávamá po 21\. dni/); // through the sent mail of the helper account
+  assert.match(d.getElementById("m2").textContent, /Zprávamá po 14\. dni/); // through the sent mail of the helper account
   safe.querySelectorAll("button")[3].click(); // the message alone: its diagram moved with it
   assert.match(d.getElementById("say2").textContent, /Pomocný účet a návod/);
   assert.equal(d.getElementById("m2").querySelectorAll('rect[fill="var(--stop)"]').length, 3);
@@ -98,7 +103,7 @@ test("every scenario draws its diagram, in both languages", () => {
   // the last one was "inside the main accounts": nothing is safe; the keys and the envelope are not the attacker's, but no help
   assert.equal(d.getElementById("m2").querySelectorAll('rect[fill="var(--stop)"]').length, 7);
   assert.match(d.getElementById("m2").textContent, /Notářnepomůže/);
-  assert.match(d.getElementById("c2").textContent, /YubiKey \+ přečtená zpráva z 21\. dne.*YubiKey \+ uvnitř cloudu.*YubiKey \+ uvnitř pomocného účtu/);
+  assert.match(d.getElementById("c2").textContent, /YubiKey \+ přečtená zpráva z 14\. dne.*YubiKey \+ uvnitř cloudu.*YubiKey \+ uvnitř pomocného účtu/);
   d.getElementById("lang").click();
   assert.equal(d.documentElement.lang, "en");
   assert.match(d.querySelector("h2").textContent, /Vojta stops checking in/);

@@ -1,4 +1,4 @@
-/* dead-mans-switch/: the calendar of four weeks and the two diagrams, on the site's dark tokens. */
+/* dead-mans-switch/: the calendar of three weeks and the two diagrams, on the site's dark tokens. */
 .dms { --sheet: var(--page); --soft: var(--muted); --line: #45443f; --ok: #2c4a6b; --okt: #e3f0ff; --warn: #e0b52a; --stop: #d13d2a;
   --end: #6d3f78; --go: #8cc0ff; --bad: #ff8a78; }
 .dms .pill { margin-bottom: 14px; }
@@ -21,10 +21,11 @@
   border-radius: 12px; background: color-mix(in srgb, var(--go) 12%, var(--card)); }
 .dms .info p { margin: 0; color: var(--ink); }
 .info svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--go); stroke-width: 2; stroke-linecap: round; }
-.cal { margin-top: 20px; border-radius: 14px; overflow: hidden; }
-.wd, .g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 20px; border-radius: 14px; overflow: hidden; }
+.wd, .g { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); }
+.wd, .w { grid-column: span var(--n, 7); }
 .wd { padding: 8px 0; background: var(--ink); color: var(--page); font-weight: 600; font-size: 14px; text-align: center; }
-.w { padding-bottom: 10px; }
+.w { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 10px; }
 .dms .w p { margin: 0; padding: 12px 16px 4px; color: inherit; }
 .w p b { margin-right: 8px; font: 800 21px/1.2 "Saira", var(--font); }
 .dms .g button { display: flex; flex-direction: column; align-items: stretch; min-height: 100px; margin: 0 3px; padding: 9px 2px; border: 0;
@@ -36,8 +37,8 @@
 .g .now { font-size: clamp(15px, 3vw, 28px); line-height: 1.6; }
 .g small { margin-top: 2px; font-size: 13px; font-weight: 400; }
 .g i { margin-top: 5px; font-style: normal; font-size: 13px; line-height: 1.2; }
-.w0 { background: var(--ok); color: var(--okt); }
-.w1 { background: var(--warn); color: #2b2000; }
+.w0 { --n: 4; background: var(--ok); color: var(--okt); }
+.w1 { --n: 3; background: var(--warn); color: #2b2000; }
 .w2 { background: var(--stop); color: #fff; }
 .w3 { background: var(--end); color: #fff; }
 .day { min-height: 84px; margin-top: 18px; }
@@ -91,5 +92,7 @@
   .sch { grid-template-columns: minmax(0, 1fr); }
   .wide-only { display: none; }
   .g i { font-size: 12px; }
+  .w0 p b, .w1 p b { display: block; }
+  .dms .w0 p, .dms .w1 p { padding: 12px 10px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .a { animation: none; } }
